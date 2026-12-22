@@ -1,0 +1,8 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+data/intermediate/*
+data/processed/*
+data/raw/*
+README_files/*

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>readme</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="README_files/libs/clipboard/clipboard.min.js"></script>
+<script src="README_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="README_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="README_files/libs/quarto-html/popper.min.js"></script>
+<script src="README_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="README_files/libs/quarto-html/anchor.min.js"></script>
+<link href="README_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="README_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="README_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="README_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="README_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+
+
+
+<section id="spade" class="level1">
+<h1>SPADE</h1>
+<p><strong>An open workflow for environmental similarity analysis of terrestrial ecoregions</strong></p>
+<p>SPADE is an independent, reproducible R-based project for comparing soil and climate conditions among terrestrial ecoregions. It is being developed with pesticide environmental assessment in mind, while keeping the underlying data and calculations accessible without proprietary GIS software.</p>
+<p>SPADE uses independently acquired environmental data and a reconstructed similarity approach informed by ENASGIPS. <strong>SPADE is not an official ENASGIPS implementation or a reproduction of its historical datasets.</strong></p>
+<blockquote class="blockquote">
+<p><strong>Project status:</strong> Working research pipeline and first-generation analytical outputs.</p>
+</blockquote>
+<section id="what-spade-does" class="level2">
+<h2 class="anchored" data-anchor-id="what-spade-does">What SPADE does</h2>
+<ol type="1">
+<li>Defines a geographic study area for Europe and North America using continent boundaries rather than treating all territory of transcontinental countries as European.</li>
+<li>Clips WWF terrestrial ecoregions to that study area and partitions processing into geographic tiles, including areas near the antimeridian.</li>
+<li>Combines HWSD v2.2 soil attributes with ERA5 climate climatologies for <strong>1991–2020</strong>.</li>
+<li>Calculates eligible-area-weighted environmental means and standard deviations for five variables.</li>
+<li>Calculates <strong>directed</strong>, reference-specific similarity components and configurable weighted combinations.</li>
+<li>Exports compact data products for analysis, mapping, and prospective downstream interfaces.</li>
+</ol>
+</section>
+<section id="environmental-variables" class="level2">
+<h2 class="anchored" data-anchor-id="environmental-variables">Environmental variables</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>SPADE field</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Temperature (TEMP)</td>
+<td><code>temperature_c</code></td>
+<td>Mean annual air temperature, °C</td>
+</tr>
+<tr class="even">
+<td>Precipitation (PREC)</td>
+<td><code>precipitation_mm_year</code></td>
+<td>Annual precipitation, mm/year</td>
+</tr>
+<tr class="odd">
+<td>Organic carbon (OC)</td>
+<td><code>organic_carbon</code></td>
+<td>HWSD-derived soil organic carbon; confirm source-unit convention in the processing lookup</td>
+</tr>
+<tr class="even">
+<td>Soil pH (PH)</td>
+<td><code>ph</code></td>
+<td>HWSD-derived soil pH</td>
+</tr>
+<tr class="odd">
+<td>Texture (TX)</td>
+<td><code>texture_rank</code></td>
+<td>Numeric soil-texture rank used in the similarity calculation</td>
+</tr>
+</tbody>
+</table>
+<p>Area weights are derived from raster-cell area, soil eligibility, and estimated fractional polygon overlap. The extraction currently uses <code>terra::extract(..., weights = TRUE)</code>; its overlap fractions are approximate. The tile-boundary area-conservation check remains a useful additional validation.</p>
+</section>
+<section id="repository-organization" class="level2">
+<h2 class="anchored" data-anchor-id="repository-organization">Repository organization</h2>
+<p>The <strong>pipeline, configuration, tests, documentation, and release-ready small data products belong together</strong> in the SPADE core repository.</p>
+<p>A suggested structure (adapt to the existing working tree rather than moving files unnecessarily):</p>
+<pre class="text"><code>SPADE/
+  _targets.R
+  R/
+    SPADE_tiled_pipeline.R
+    SPADE_similarity.R
+    SPADE_products.R
+    ...
+  docs/
+    methodology.md
+    data_dictionary.md
+    validation.md
+  tests/ or validation/
+  data/
+    raw/                 # large downloaded inputs; normally Git-ignored
+    processed/           # intermediate rasters and tile Parquet; normally Git-ignored
+    products/            # compact, reviewed outputs for release
+  README.md
+  renv.lock</code></pre>
+<p>QGIS and webR/browser interfaces may live in separate repositories. Both should consume <strong>versioned SPADE products</strong> rather than duplicate the environmental extraction or similarity engine. Large data can be published through a versioned release or data archive, subject to source licensing and redistribution conditions.</p>
+</section>
+<section id="data-products" class="level2">
+<h2 class="anchored" data-anchor-id="data-products">Data products</h2>
+<p>The proposed export step creates:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Format</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>spade_ecoregions.gpkg</code></td>
+<td>GeoPackage</td>
+<td>Study-area ecoregion geometries and identifiers</td>
+</tr>
+<tr class="even">
+<td><code>spade_environment.parquet</code></td>
+<td>Parquet</td>
+<td>One row per ecoregion: eligible area and environmental means, SDs, valid areas</td>
+</tr>
+<tr class="odd">
+<td><code>spade_similarity_components.parquet</code></td>
+<td>Parquet</td>
+<td><code>reference_eco</code>, <code>comparison_eco</code>, <code>component</code>, <code>similarity</code></td>
+</tr>
+<tr class="even">
+<td><code>spade_similarity_equal.parquet</code></td>
+<td>Parquet</td>
+<td>Directed pairwise similarity with equal 20% component weights</td>
+</tr>
+</tbody>
+</table>
+<p>These are <strong>proposed release filenames</strong>; confirm the export target and its validation before treating them as published assets. The tile-level Parquet dataset is the reproducible analytical intermediate, not necessarily the interface download format.</p>
+</section>
+<section id="similarity-methodology" class="level2">
+<h2 class="anchored" data-anchor-id="similarity-methodology">Similarity methodology</h2>
+<p>For reference ecoregion <em>r</em>, comparison ecoregion <em>j</em>, environmental variable <em>k</em>, and comparison observations <em>i</em>, SPADE computes an area-weighted mean absolute standardized difference:</p>
+<p>[ D_{rjk} = rac{<em>{ij} A_i |x</em>{ik}-<em>{rk}|}{</em>{rk}_{ij} A_i}. ]</p>
+<p>Here <code>A</code> is eligible area, <code>x</code> is the comparison observation, and <code>mu</code> and <code>sigma</code> are the <strong>reference</strong> ecoregion’s area-weighted mean and standard deviation. For positive reference SD, component similarity is:</p>
+<p>[ S_{rjk}=(1,1/D_{rjk}), ]</p>
+<p>with <code>S = 1</code> when <code>D = 0</code>. The default overall score is the arithmetic mean of the five components:</p>
+<p>[ S_{rj}=0.2(S_{TEMP}+S_{PREC}+S_{OC}+S_{PH}+S_{TX}). ]</p>
+<p>Because reference statistics change when the direction is reversed, <strong>similarity is generally asymmetric</strong>.</p>
+<section id="zero-variance-convention" class="level3">
+<h3 class="anchored" data-anchor-id="zero-variance-convention">Zero-variance convention</h3>
+<p>The available ENASGIPS methodological description does not establish a rule for reference SD = 0. SPADE therefore documents its own convention: for a constant reference distribution, comparison values numerically identical to the reference receive component similarity 1; otherwise they receive 0. The implementation separates exact zero-SD detection from a small value-comparison tolerance (currently <code>1e-8</code>). This is <strong>SPADE-specific</strong>, not a verified ENASGIPS behaviour. Truly constant soil variables are assigned SD exactly zero by tracking observation minima and maxima during aggregation.</p>
+</section>
+</section>
+<section id="current-validation-evidence" class="level2">
+<h2 class="anchored" data-anchor-id="current-validation-evidence">Current validation evidence</h2>
+<p>The following are <strong>reported results from local SPADE runs</strong>, not a guarantee for future versions or alternative geographic configurations:</p>
+<ul>
+<li><strong>350</strong> environmental tiles processed.</li>
+<li><strong>170</strong> ecoregions represented in environmental summaries, with no missing summary statistics in the reported checks.</li>
+<li><strong>28,900</strong> directed pairwise comparisons, including self-comparisons, and <strong>144,500</strong> component scores.</li>
+<li>The initial comparison of equal-weight SPADE and ENASGIPS outputs across <strong>13,104</strong> matched directed comparisons yielded correlation <strong>0.687</strong>, mean difference (SPADE minus ENASGIPS) <strong>−0.0439</strong>, and RMSE <strong>0.156</strong>.</li>
+<li>Separate local validation scripts reconstruct historical weighting, component-score transformations, and selected spatial aggregation steps. One historical texture-SD discrepancy remains qualified, and saved-state spatial validation is not independent verification of all reference ecoregions.</li>
+</ul>
+<p>The historical comparison combines <strong>methodological and data differences</strong>: ENASGIPS used historical inputs and study-area choices; SPADE uses modern, independently acquired soil and climate data. Agreement is informative but is not proof of identical results or scientific interchangeability.</p>
+<p>Additional checks before a public release should include: current self-similarity after the final numerical fix, unique pair keys, score bounds and completeness, cross-tile area conservation, regional ERA5 seams, and geometry licensing.</p>
+</section>
+<section id="reproducing-the-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-the-analysis">Reproducing the analysis</h2>
+<p>The pipeline uses R with <code>{targets}</code>, <code>{sf}</code>, <code>{terra}</code>, <code>{arrow}</code>, and supporting packages. The exact package environment should be restored from the project’s <code>renv.lock</code> when available.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>renv<span class="sc">::</span><span class="fu">restore</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_manifest</span>()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A full build may download substantial external datasets and perform long-running raster operations. Ensure source credentials and paths are configured for the local environment before running the full pipeline. In a reported Windows run, <strong>two concurrent workers</strong> allowed the similarity stage to complete after a four-worker run exhausted memory; this is a tested configuration, not a universal limit.</p>
+<p>To inspect existing analytical results without rerunning acquisition:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>stats <span class="ot">&lt;-</span> targets<span class="sc">::</span><span class="fu">tar_read</span>(tile_stats)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>similarity <span class="ot">&lt;-</span> targets<span class="sc">::</span><span class="fu">tar_read</span>(similarity_matrix)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stats)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(similarity)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To generate release files <strong>if the export target has been added and validated</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>targets<span class="sc">::</span><span class="fu">tar_make</span>(<span class="at">names =</span> spade_products)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="provenance-licensing-and-independence" class="level2">
+<h2 class="anchored" data-anchor-id="provenance-licensing-and-independence">Provenance, licensing, and independence</h2>
+<ul>
+<li><strong>WWF terrestrial ecoregions:</strong> independently acquired geographic units; review the source and redistribution permissions for the specific layer used.</li>
+<li><strong>HWSD v2.2:</strong> soil source; retain citation, version, transformation, eligibility, and unit metadata.</li>
+<li><strong>ERA5:</strong> monthly climate source used to derive 1991–2020 annual and climatological values; retain source citation and retrieval parameters.</li>
+<li><strong>Continent polygons:</strong> source and boundary convention must be documented, particularly for Europe–Asia and the antimeridian; verify redistribution terms if Esri-hosted boundaries are used.</li>
+<li><strong>ENASGIPS:</strong> methodological comparison and local validation reference only. Do <strong>not</strong> publish original ENASGIPS geodatabase contents or row-level historical similarity scores as SPADE assets.</li>
+</ul>
+<p>Before public distribution, complete a source-specific licensing and attribution review. A public service endpoint does not by itself grant unrestricted redistribution rights.</p>
+</section>
+<section id="roadmap" class="level2">
+<h2 class="anchored" data-anchor-id="roadmap">Roadmap</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">Reproducible tiled environmental extraction</label></li>
+<li><label><input type="checkbox" checked="">Regional ERA5 1991–2020 climatologies</label></li>
+<li><label><input type="checkbox" checked="">Area-weighted ecoregion statistics</label></li>
+<li><label><input type="checkbox" checked="">Five directed similarity components and equal-weight matrix</label></li>
+<li><label><input type="checkbox">Final release validation and provenance manifest</label></li>
+<li><label><input type="checkbox">Versioned compact data release</label></li>
+<li><label><input type="checkbox">QGIS interface (separate client)</label></li>
+<li><label><input type="checkbox">Browser/webR interface (separate client)</label></li>
+</ul>
+</section>
+<section id="contributing-and-project-status" class="level2">
+<h2 class="anchored" data-anchor-id="contributing-and-project-status">Contributing and project status</h2>
+<p>SPADE is an evolving independent research project. Report reproducible issues with the relevant target name, input configuration, and diagnostic output, without uploading restricted historical source data. Scientific changes to the similarity equations or geographic selection should be documented and versioned separately from interface changes.</p>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
