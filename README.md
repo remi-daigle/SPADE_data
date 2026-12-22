@@ -46,21 +46,37 @@ The final `spade_products` export step creates:
 
 For reference ecoregion *r*, comparison ecoregion *j*, environmental variable *k*, and comparison observations *i*, SPADE computes an area-weighted mean absolute standardized difference:
 
-\[
-D_{rjk} = rac{\sum_{i\in j} A_i |x_{ik}-\mu_{rk}|}{\sigma_{rk}\sum_{i\in j} A_i}.
-\]
+$$
+D_{rjk} =
+\frac{
+  \sum_{i \in j} A_i \left|x_{ik} - \mu_{rk}\right|
+}{
+  \sigma_{rk} \sum_{i \in j} A_i
+}
+$$
 
 Here `A` is eligible area, `x` is the comparison observation, and `mu` and `sigma` are the **reference** ecoregion's area-weighted mean and standard deviation. For positive reference SD, component similarity is:
 
-\[
-S_{rjk}=\min(1,1/D_{rjk}),
-\]
+$$
+S_{rjk} =
+\min\left(
+  1,\frac{1}{D_{rjk}}
+\right)
+$$
 
 with `S = 1` when `D = 0`. The default overall score is the arithmetic mean of the five components:
 
-\[
-S_{rj}=0.2(S_{TEMP}+S_{PREC}+S_{OC}+S_{PH}+S_{TX}).
-\]
+$$
+S_{rj} =
+\frac{1}{5}
+\left(
+S_{\mathrm{TEMP}} +
+S_{\mathrm{PREC}} +
+S_{\mathrm{OC}} +
+S_{\mathrm{PH}} +
+S_{\mathrm{TX}}
+\right)
+$$
 
 Because reference statistics change when the direction is reversed, **similarity is generally asymmetric**.
 
