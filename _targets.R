@@ -315,6 +315,68 @@ spade_combine_similarity <- function(
     )
 }
 
+spade_package_release <- function(
+  files,
+  version = "v0.1.0",
+  output_dir = "data/releases"
+) {
+  if (!length(files) || any(!file.exists(files))) {
+    stop(
+      "Missing release files: ",
+      paste(files[!file.exists(files)], collapse = ", ")
+    )
+  }
+
+  # Resolve paths before changing the ZIP root.
+  files <- normalizePath(
+    files,
+    winslash = "/",
+    mustWork = TRUE
+  )
+
+  # All release products should be in one directory.
+  roots <- unique(dirname(files))
+
+  if (length(roots) != 1L) {
+    stop("Release products must share one directory")
+  }
+
+  dir.create(
+    output_dir,
+    recursive = TRUE,
+    showWarnings = FALSE
+  )
+
+  archive <- normalizePath(
+    output_dir,
+    winslash = "/",
+    mustWork = TRUE
+  )
+
+  archive <- file.path(
+    archive,
+    sprintf("SPADE_data_%s.zip", version)
+  )
+
+  # zipr() resolves these filenames relative to root.
+  zip::zipr(
+    zipfile = archive,
+    files = basename(files),
+    root = roots,
+    include_directories = FALSE
+  )
+
+  if (!file.exists(archive) || file.size(archive) == 0) {
+    stop("Release archive was not created")
+  }
+
+  normalizePath(
+    archive,
+    winslash = "/",
+    mustWork = TRUE
+  )
+}
+
 c(
   list(
     tar_target(
@@ -506,6 +568,15 @@ c(
       stats = tile_stats,
       component_files = similarity_component_file,
       similarity_matrix = similarity_matrix
+    ),
+    format = "file"
+  ),
+
+  tar_target(
+    spade_release_zip,
+    spade_package_release(
+      files = spade_products,
+      version = "v0.1.0"
     ),
     format = "file"
   )
