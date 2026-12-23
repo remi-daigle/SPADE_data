@@ -3,6 +3,7 @@ spade_export_products <- function(
   stats,
   component_files,
   similarity_matrix,
+  ecoregion_countries,
   output_dir = "data/products"
 ) {
   dir.create(
@@ -67,10 +68,22 @@ spade_export_products <- function(
     compression = "zstd"
   )
 
+  country_file <- file.path(
+    output_dir,
+    "spade_ecoregion_countries.parquet"
+  )
+
+  arrow::write_parquet(
+    ecoregion_countries,
+    country_file,
+    compression = "zstd"
+  )
+
   c(
     eco_file,
     env_file,
     component_file,
-    similarity_file
+    similarity_file,
+    country_file
   )
 }

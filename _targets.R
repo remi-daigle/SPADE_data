@@ -46,6 +46,7 @@ source("R/SPADE_similarity_pilot.R")
 source("R/SPADE_tiled_pipeline.R")
 source("R/SPADE_similarity.R")
 source("R/SPADE_products.R")
+source("R/SPADE_countries.R")
 
 
 # Initial development period. Change this explicitly for a different baseline.
@@ -567,7 +568,8 @@ c(
       ecoregions = full_ecoregions,
       stats = tile_stats,
       component_files = similarity_component_file,
-      similarity_matrix = similarity_matrix
+      similarity_matrix = similarity_matrix,
+      ecoregion_countries = ecoregion_countries
     ),
     format = "file"
   ),
@@ -576,8 +578,15 @@ c(
     spade_release_zip,
     spade_package_release(
       files = spade_products,
-      version = "v0.1.0"
+      version = "v0.2.0"
     ),
     format = "file"
+  ),
+
+  tar_target(
+    ecoregion_countries,
+    spade_ecoregion_countries(
+      full_ecoregions
+    )
   )
 )
